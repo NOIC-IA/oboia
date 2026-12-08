@@ -6,3 +6,7 @@
 predictions.csv
 .ipynb_checkpoints/
 __pycache__/
+
+# Formatos images are distributed in formatos-dados.zip.
+/oboia-2026/problem-1-formatos/data/train_images/
+/oboia-2026/problem-1-formatos/data/public_test_images/
