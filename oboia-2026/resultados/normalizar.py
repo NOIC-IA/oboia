@@ -32,10 +32,13 @@ def main():
         with (ROOT / "raw" / f"{prova}-submissions.csv").open(
             newline="", encoding="utf-8-sig"
         ) as arquivo:
-            selecionadas = [
-                linha for linha in csv.DictReader(arquivo)
-                if linha["Status"] == "Finished" and linha["On Leaderboard"] == "True"
-            ]
+            submissoes = list(csv.DictReader(arquivo))
+        for linha in submissoes:
+            notas_por_participante.setdefault(linha["Owner"], {})
+        selecionadas = [
+            linha for linha in submissoes
+            if linha["Status"] == "Finished" and linha["On Leaderboard"] == "True"
+        ]
         maximo = max(Decimal(linha["Score"]) for linha in selecionadas)
         referencia = max(SCORES_NOIC[prova], maximo)
         selecionadas.sort(key=lambda linha: (-Decimal(linha["Score"]), linha["Owner"]))
